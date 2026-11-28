@@ -18,6 +18,9 @@ import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import Toast from 'react-native-toast-message';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { addAppointment, deleteAppointment, getAppointments, updateAppointment } from '../storage/appointments';
+import { to_min } from '../utils/dateTimeHelper';
+
+export { to_min };
 
 const days = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const colors = ['#FDE68A', '#BFDBFE', '#FECACA', '#D1FAE5'];
@@ -334,11 +337,6 @@ const ScheduleScreen = ({route}) => {
     }
   };
 
-  const to_min = str => {
-    const [hours, minutes] = str.split(':');
-    return parseInt(hours) * 60 + parseInt(minutes.split(' ')[0]);
-  };
-
   const showCalendar = () => {
     setCalendarVisible(true);
   };
@@ -461,7 +459,7 @@ const ScheduleScreen = ({route}) => {
         {filteredAppointments.map((appt, index) => (
           <View
             key={appt.id}
-            id={`${appt.time}`}
+            id={`${appt.appointment_time || ''}`}
             style={{
               ...styles.appointment,
               backgroundColor: colors[index % colors.length],
@@ -470,7 +468,7 @@ const ScheduleScreen = ({route}) => {
             }}>
             <TouchableOpacity onPress={() => handleAppointment(appt)}>
               <Text style={styles.apptTitle}>{appt.title}</Text>
-              <Text style={styles.apptTime}>{appt.time}</Text>
+              <Text style={styles.apptTime}>{appt.appointment_time}</Text>
             </TouchableOpacity>
           </View>
         ))}

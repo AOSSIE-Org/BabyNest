@@ -1,5 +1,9 @@
 import notifee, { TriggerType, AndroidImportance, AndroidNotificationSetting } from '@notifee/react-native';
 import { Platform, Alert } from 'react-native';
+import { parseTimeTo24Hour } from '../utils/dateTimeHelper';
+
+export { parseTimeTo24Hour };
+
 class NotificationService {
   constructor() {
     this.CHANNEL_ID = 'baby-nest-v2';
@@ -69,15 +73,14 @@ class NotificationService {
 
       // Input Validation
       const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-      const timePattern = /^\d{1,2}:\d{2}$/;
+      const parsedTime = parseTimeTo24Hour(timeStr);
 
-      if (!dateStr || !timeStr || !datePattern.test(dateStr) || !timePattern.test(timeStr)) {
+      if (!dateStr || !parsedTime || !datePattern.test(dateStr)) {
           console.error('[NotificationService] Invalid date or time format:', { dateStr, timeStr });
           return;
       }
        const [year, month, day] = dateStr.split('-').map(Number);
-       // Handle time effectively (e.g. "14:30")
-       const [hours, minutes] = timeStr.split(':').map(Number);
+       const {hours, minutes} = parsedTime;
        const date = new Date(year, month - 1, day, hours, minutes, 0);
        
        const REMINDER_OFFSET_MINUTES = 5;
