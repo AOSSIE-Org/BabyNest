@@ -372,6 +372,10 @@ adb logcat | grep "Context"
 
 Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before submitting a change. Include clear reproduction steps with bug reports, and never include passwords, tokens, or private health information in issues or logs.
 
+- Test your changes locally before submitting a PR, and include unit tests if applicable.
+- Submit a short video demonstration of the new feature or bug fix: record a short demo, upload it, and share the link in the PR description.
+- Discuss ideas and ask questions in the [project's Discord channel](https://discord.com/channels/1022871757289422898/1339225155481763882).
+
 ## 📄 License
 
 See the repository's [`LICENSE.md`](./LICENSE.md) for the applicable license.
