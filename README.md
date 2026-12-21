@@ -16,8 +16,7 @@
 &nbsp;&nbsp;
 <!-- Discord -->
 <a href="https://discord.gg/hjUhu33uAn">
-<img src="https://img.shields.io/discord/995968619034984528?style=flat&logo=discord&logoColor=white&logoSize=auto&label=Discord&labelColor=5865F2&color=57F287" alt="Discord Badge"/></a>
-&nbsp;&nbsp;
+<img src="https://img.shields.io/discord/1022871757289422898?style=flat&logo=discord&logoColor=white&logoSize=auto&label=Discord%20AOSSIE&labelColor=5865F2&color=57F287" alt="Discord Badge"/></a>
 </p>
 
 <div align="center" style="display: flex; justify-content: center; align-items: center; gap: 10px;">
